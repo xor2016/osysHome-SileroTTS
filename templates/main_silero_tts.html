@@ -1,0 +1,20 @@
+{% extends "layouts/module_admin.html" %}
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="SileroTTS">SileroTTS</a></li>
+{% endblock %}
+{% block module %}
+<form method="POST">
+  {{ form.hidden_tag() }}
+  {% for field in [
+    form.put_enable, form.auto_num2word, form.propertyMinLevel, form.beep_file,
+    form.model_id, form.speaker, form.sample_rate, form.device,
+    form.voice_worker_url, form.voice_worker_token, form.voice_worker_timeout
+  ] %}
+  <div class="mb-3">
+    {{ field.label(class="form-label") }}
+    {{ field(class="form-control") }}
+  </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+{% endblock %}
